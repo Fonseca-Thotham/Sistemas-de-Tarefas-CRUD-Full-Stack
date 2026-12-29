@@ -17,7 +17,7 @@ let id = 1;
 //id: identificador único
 
 app.get('/', (req, res) => {
-  res.send('API do Sistema de Tarefas online 🚀');
+  res.send('API do Sistema de Tarefas online');
 });
 
 app.get('/health', (req, res) => {
@@ -28,34 +28,33 @@ app.get('/tarefas', (req, res) => {
   res.json(tarefas);
 });
 
-//Quando alguem acessar o caminho, responde com os dados
+//app.get(): rota GET
+//req: requisição
+//res: resposta
 
 app.post('/tarefas', (req, res) => {
-  const nova = {
+  if (!req.body || typeof req.body.titulo !== 'string' || !req.body.titulo.trim()) {
+    return res.status(400).json({ erro: 'Título é obrigatório' });
+  }
+
+  const tarefa = {
     id: id++,
-    titulo: req.body.titulo
+    titulo: req.body.titulo,
+    concluida: false
   };
 
-  tarefas.push(nova);
-  res.json(nova);
+  tarefas.push(tarefa);
+  res.status(201).json(tarefa);
 });
 
-// Aqui recebemos dados do frontend, cria nova tarefa e/ou salva
-
-app.delete('/tarefas/:id', (req, res) => {
-  tarefas = tarefas.filter(t => t.id != req.params.id);
-  res.sendStatus(204);
-});
-
-// Remove tarefas pelo ID
-
-const PORT = process.env.PORT || 3001;
-
-app.listen(PORT, () => {
-  console.log(`Servidor rodando na porta ${PORT}`);
-});
+//app.post(): criar dado
+//push(): adiciona na lista
 
 app.put('/tarefas/:id', (req, res) => {
+  if (!req.body || typeof req.body.titulo !== 'string' || !req.body.titulo.trim()) {
+    return res.status(400).json({ erro: 'Título é obrigatório' });
+  }
+
   const tarefa = tarefas.find(t => t.id == req.params.id);
 
   if (!tarefa) {
@@ -63,8 +62,26 @@ app.put('/tarefas/:id', (req, res) => {
   }
 
   tarefa.titulo = req.body.titulo;
+  tarefa.concluida = req.body.concluida;
 
   res.json(tarefa);
 });
 
-//procura tarefa pelo ID, altera o título e retorna o resultado
+//app.put(): atualizar
+//find(): busca item
+
+app.delete('/tarefas/:id', (req, res) => {
+  tarefas = tarefas.filter(t => t.id != req.params.id);
+  res.json({ mensagem: 'Tarefa removida' });
+});
+
+//app.delete(): remover
+//filter(): cria nova lista sem o item
+
+const PORT = process.env.PORT || 3001;
+
+app.listen(PORT, () => {
+  console.log(`Servidor rodando na porta ${PORT}`);
+});
+
+//listen(): inicia servidor
