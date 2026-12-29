@@ -1,37 +1,49 @@
-# 📝 Sistema de Tarefas (CRUD Full Stack)
+# 📝 Sistema de Tarefas — CRUD Full Stack
 
-Aplicação Full Stack desenvolvida com **React (frontend)** e **Node.js + Express (backend)**, permitindo gerenciar tarefas com operações completas de CRUD.
+Aplicação full stack de gerenciamento de tarefas, com front-end em **React** e back-end em **Node.js + Express**, integrados por uma **API REST**. Permite criar, listar, editar e excluir tarefas (CRUD completo) por uma interface web simples e direta.
 
----
+## 🌐 Deploy
 
-## 🚀 Funcionalidades
+Aplicação publicada na Vercel:
 
-* ✅ Criar tarefas
-* 📋 Listar tarefas
-* ✏️ Editar tarefas
-* ❌ Excluir tarefas
+👉 **[sistema-de-tarefas-frontend.vercel.app](https://sistema-de-tarefas-frontend.vercel.app)**
 
----
+## ✨ Funcionalidades
 
-## 🛠️ Tecnologias utilizadas
+- ✅ Criar tarefas
+- 📋 Listar tarefas
+- ✏️ Editar tarefas
+- ❌ Excluir tarefas
+- 🔄 Comunicação front-end ↔ back-end via API REST (Axios)
 
-### Frontend
+## 🛠️ Stack
 
-* React
-* Axios
-* CSS
+**Front-end**
 
-### Backend
+- React
+- Axios (requisições HTTP)
+- CSS
 
-* Node.js
-* Express
-* CORS
+**Back-end**
 
----
+- Node.js
+- Express (API REST)
+- CORS
 
-## ⚙️ Como executar o projeto
+**Deploy**
 
-### 🔹 Backend
+- Vercel (front-end)
+
+## ▶️ Como rodar localmente
+
+Pré-requisito: Node.js instalado.
+
+```bash
+git clone https://github.com/Fonseca-Thotham/Sistemas-de-Tarefas-CRUD-Full-Stack.git
+cd Sistemas-de-Tarefas-CRUD-Full-Stack
+```
+
+### 1. Back-end (terminal 1)
 
 ```bash
 cd backend
@@ -39,15 +51,9 @@ npm install
 node server.js
 ```
 
-Servidor rodando em:
+A API ficará disponível em `http://localhost:3001`.
 
-```
-http://localhost:3001
-```
-
----
-
-### 🔹 Frontend
+### 2. Front-end (terminal 2)
 
 ```bash
 cd frontend
@@ -55,25 +61,20 @@ npm install
 npm start
 ```
 
-Aplicação rodando em:
+A aplicação abrirá em `http://localhost:3000`.
 
+## 📁 Estrutura do projeto
+
+```text
+Sistemas-de-Tarefas-CRUD-Full-Stack/
+├── backend/    # API REST em Node.js + Express
+└── frontend/   # Interface em React
 ```
-http://localhost:3000
-```
 
----
+## 👤 Autor
 
-## 💡 Sobre o projeto
+**Matheus Fonseca** — estudante de Ciência da Computação (Descomplica), Brasília/DF
 
-Este projeto foi desenvolvido com o objetivo de praticar conceitos de desenvolvimento Full Stack, incluindo:
-
-* Integração entre frontend e backend
-* Consumo de API REST
-* Gerenciamento de estado no React
-* Organização de código e versionamento com Git
-
----
-
-## 📌 Autor
-
-Desenvolvido por Matheus Fonseca 🚀
+- GitHub: [github.com/Fonseca-Thotham](https://github.com/Fonseca-Thotham)
+- LinkedIn: [linkedin.com/in/fonsecamatheuss](https://www.linkedin.com/in/fonsecamatheuss/)
+- E-mail: [matheusfonsecade@hotmail.com](mailto:matheusfonsecade@hotmail.com)
