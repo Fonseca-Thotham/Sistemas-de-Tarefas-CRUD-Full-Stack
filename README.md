@@ -78,3 +78,7 @@ Sistemas-de-Tarefas-CRUD-Full-Stack/
 - GitHub: [github.com/Fonseca-Thotham](https://github.com/Fonseca-Thotham)
 - LinkedIn: [linkedin.com/in/fonsecamatheuss](https://www.linkedin.com/in/fonsecamatheuss/)
 - E-mail: [matheusfonsecade@hotmail.com](mailto:matheusfonsecade@hotmail.com)
+
+## ⚠️ Observação sobre os dados
+
+> As tarefas são armazenadas **em memória** no servidor (em uma lista no `backend/server.js`), sem banco de dados. Por isso, **reiniciar o servidor limpa todas as tarefas cadastradas**.
