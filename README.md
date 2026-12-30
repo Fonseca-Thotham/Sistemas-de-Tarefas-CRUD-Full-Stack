@@ -1,49 +1,37 @@
-# 📝 Sistema de Tarefas — CRUD Full Stack
+# Sistema de Tarefas
 
-Aplicação full stack de gerenciamento de tarefas, com front-end em **React** e back-end em **Node.js + Express**, integrados por uma **API REST**. Permite criar, listar, editar e excluir tarefas (CRUD completo) por uma interface web simples e direta.
+Um CRUD de tarefas que fiz para juntar as peças do que eu vinha estudando: front-end em React conversando com uma API em Node/Express. Dá para criar, listar, editar e excluir tarefas pela interface, e cada ação passa pela API REST de verdade — nada de estado só no navegador.
 
-## 🌐 Deploy
+**Testar online:** https://sistema-de-tarefas-frontend.vercel.app
 
-Aplicação publicada na Vercel:
+## Por que fiz esse projeto
 
-👉 **[sistema-de-tarefas-frontend.vercel.app](https://sistema-de-tarefas-frontend.vercel.app)**
+Depois de estudar React e Node separados, eu queria um projeto em que os dois lados precisassem um do outro. Lista de tarefas é o exemplo clássico, mas foi justamente por ser simples que consegui focar no que importava: como o front chama a API, como o back valida o que recebe e o que acontece quando algo dá errado no meio do caminho.
 
-## ✨ Funcionalidades
+Coisas que esse projeto me ensinou:
 
-- ✅ Criar tarefas
-- 📋 Listar tarefas
-- ✏️ Editar tarefas
-- ❌ Excluir tarefas
-- 🔄 Comunicação front-end ↔ back-end via API REST (Axios)
+- Separar responsabilidades: o React cuida da tela, o Express cuida das regras, e os dois só se falam por JSON.
+- Validação importa dos dois lados. Tarefa sem título não entra — a API responde `400` em vez de salvar lixo.
+- Teste automatizado não é enfeite: troquei o teste padrão que vem com o Create React App por um teste de verdade da tela de tarefas.
 
-## 🛠️ Stack
+## Uma limitação conhecida
 
-**Front-end**
+As tarefas ficam **em memória** no servidor, numa lista dentro do `backend/server.js`. Ou seja: reiniciou o servidor, a lista zera. Foi uma escolha consciente para manter o projeto simples nesta etapa — o próximo passo natural é ligar um banco de dados (SQLite ou PostgreSQL), que já está no meu plano de estudos.
 
-- React
-- Axios (requisições HTTP)
-- CSS
+## Tecnologias
 
-**Back-end**
+Front-end em React com Axios para as requisições e CSS puro. Back-end em Node.js com Express e CORS. Deploy do front na Vercel.
 
-- Node.js
-- Express (API REST)
-- CORS
+## Rodando localmente
 
-**Deploy**
-
-- Vercel (front-end)
-
-## ▶️ Como rodar localmente
-
-Pré-requisito: Node.js instalado.
+Pré-requisito: Node.js instalado. São dois terminais, um para cada lado:
 
 ```bash
 git clone https://github.com/Fonseca-Thotham/Sistemas-de-Tarefas-CRUD-Full-Stack.git
 cd Sistemas-de-Tarefas-CRUD-Full-Stack
 ```
 
-### 1. Back-end (terminal 1)
+Terminal 1, o back-end (sobe em `http://localhost:3001`):
 
 ```bash
 cd backend
@@ -51,9 +39,7 @@ npm install
 node server.js
 ```
 
-A API ficará disponível em `http://localhost:3001`.
-
-### 2. Front-end (terminal 2)
+Terminal 2, o front-end (abre em `http://localhost:3000`):
 
 ```bash
 cd frontend
@@ -61,9 +47,7 @@ npm install
 npm start
 ```
 
-A aplicação abrirá em `http://localhost:3000`.
-
-## 📁 Estrutura do projeto
+## Estrutura
 
 ```text
 Sistemas-de-Tarefas-CRUD-Full-Stack/
@@ -71,14 +55,8 @@ Sistemas-de-Tarefas-CRUD-Full-Stack/
 └── frontend/   # Interface em React
 ```
 
-## 👤 Autor
+## Autor
 
-**Matheus Fonseca** — estudante de Ciência da Computação (Descomplica), Brasília/DF
+Matheus Fonseca, estudante de Ciência da Computação em Brasília/DF, buscando primeira oportunidade em tecnologia.
 
-- GitHub: [github.com/Fonseca-Thotham](https://github.com/Fonseca-Thotham)
-- LinkedIn: [linkedin.com/in/fonsecamatheuss](https://www.linkedin.com/in/fonsecamatheuss/)
-- E-mail: [matheusfonsecade@hotmail.com](mailto:matheusfonsecade@hotmail.com)
-
-## ⚠️ Observação sobre os dados
-
-> As tarefas são armazenadas **em memória** no servidor (em uma lista no `backend/server.js`), sem banco de dados. Por isso, **reiniciar o servidor limpa todas as tarefas cadastradas**.
+[GitHub](https://github.com/Fonseca-Thotham) · [LinkedIn](https://www.linkedin.com/in/fonsecamatheuss/)
